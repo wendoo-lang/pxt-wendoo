@@ -382,6 +382,7 @@ pack arcade
   core-tile-icon tile.op->sub icon
   core-tile-icon tile.op->mul icon
   core-tile-icon tile.op->div icon
+  core-tile-icon tile.op->mod icon
   core-tile-icon tile.op->neg icon
   core-tile-icon tile.op->assign icon
   core-tile-icon tile.cf->open-paren icon

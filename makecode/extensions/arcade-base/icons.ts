@@ -1046,6 +1046,29 @@ namespace wendoo {
     `;
   }
 
+  /** Icon of the core modulo operator: a percent sign. */
+  //% hidden
+  export function coreModuloIcon(): Image {
+    return img`
+      . . . . . . . . . . . . . . . .
+      . . . . . . . . . . . . . . . .
+      . . . 4 4 . . . . . . . 4 4 . .
+      . . 4 4 4 4 . . . . . 4 4 . . .
+      . . 4 4 4 4 . . . . 4 4 . . . .
+      . . . 4 4 . . . . 4 4 . . . . .
+      . . . . . . . . 4 4 . . . . . .
+      . . . . . . . 4 4 . . . . . . .
+      . . . . . . . 4 4 . . . . . . .
+      . . . . . . 4 4 . . . . . . . .
+      . . . . . 4 4 . . . . 4 4 . . .
+      . . . . 4 4 . . . . 4 4 4 4 . .
+      . . . 4 4 . . . . . 4 4 4 4 . .
+      . . 4 4 . . . . . . . 4 4 . . .
+      . . . . . . . . . . . . . . . .
+      . . . . . . . . . . . . . . . .
+    `;
+  }
+
   /** Icon of the core negative operator: a minus sign before a one. */
   //% hidden
   export function coreNegativeIcon(): Image {

@@ -1838,6 +1838,7 @@ namespace wendoo {
     arcadePack.defineCoreTileIcon("tile.op->sub", coreMinusIcon());
     arcadePack.defineCoreTileIcon("tile.op->mul", coreMultiplyIcon());
     arcadePack.defineCoreTileIcon("tile.op->div", coreDivideIcon());
+    arcadePack.defineCoreTileIcon("tile.op->mod", coreModuloIcon());
     arcadePack.defineCoreTileIcon("tile.op->neg", coreNegativeIcon());
     arcadePack.defineCoreTileIcon("tile.op->assign", coreAssignIcon());
     arcadePack.defineCoreTileIcon("tile.cf->open-paren", coreOpenParenIcon());

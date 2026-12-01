@@ -883,6 +883,7 @@ const ARCADE_ICONED_CORE_TILES = [
   "tile.op->sub",
   "tile.op->mul",
   "tile.op->div",
+  "tile.op->mod",
   "tile.op->neg",
   "tile.op->assign",
   "tile.cf->open-paren",

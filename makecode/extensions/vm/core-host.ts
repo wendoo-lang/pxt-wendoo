@@ -15,6 +15,8 @@ namespace wendoo {
     OpMultiplyNumber = 5,
     /** Number `/` number. */
     OpDivideNumber = 6,
+    /** Number `mod` number: the truncated remainder, carrying the sign of the dividend. */
+    OpModuloNumber = 7,
     /** `negative` of a number. */
     OpNegateNumber = 9,
     /** Boolean `==` boolean. */
@@ -181,6 +183,7 @@ namespace wendoo {
     Subtract = 1,
     Multiply = 2,
     Divide = 3,
+    Modulo = 4,
   }
 
   /** Which comparison a {@link NumberComparison} binding computes. */
@@ -269,9 +272,25 @@ namespace wendoo {
   }
 
   /**
-   * Binary arithmetic over two number operands: `+`, `-`, `*` and `/`. A bad
-   * operand evaluates nil, as does a result that is not a number, which
-   * includes every division by zero.
+   * The truncated remainder of `a` by a nonzero `b`, carrying the sign of
+   * `a`: `-7 mod 3` is -1, `7 mod -3` is 1, and `-6 mod 3` is negative zero.
+   *
+   * @param a - The dividend.
+   * @param b - The divisor, not zero.
+   */
+  function truncatedRemainder(a: number, b: number): number {
+    const r = a % b;
+    // Native `%` on two integers yields +0 here; `0 / a` computes the negative zero in floating point.
+    if (r === 0 && a < 0) {
+      return 0 / a;
+    }
+    return r;
+  }
+
+  /**
+   * Binary arithmetic over two number operands: `+`, `-`, `*`, `/` and `mod`.
+   * A bad operand evaluates nil, as does a result that is not a number, which
+   * includes every division or remainder by zero.
    */
   class NumberArithmetic extends HostFunction {
     private kind: NumberArithmeticKind;
@@ -289,7 +308,7 @@ namespace wendoo {
       }
       const a = args[0].num;
       const b = args[1].num;
-      if (this.kind === NumberArithmeticKind.Divide && b === 0) {
+      if ((this.kind === NumberArithmeticKind.Divide || this.kind === NumberArithmeticKind.Modulo) && b === 0) {
         return NIL_VALUE;
       }
       const result = this.apply(a, b);
@@ -304,6 +323,8 @@ namespace wendoo {
           return this.numerics.round(a - b);
         case NumberArithmeticKind.Multiply:
           return this.numerics.round(a * b);
+        case NumberArithmeticKind.Modulo:
+          return this.numerics.round(truncatedRemainder(a, b));
         default:
           return this.numerics.round(a / b);
       }
@@ -763,6 +784,7 @@ namespace wendoo {
     registry.register(CoreFuncId.OpSubtractNumber, new NumberArithmetic(NumberArithmeticKind.Subtract, numerics));
     registry.register(CoreFuncId.OpMultiplyNumber, new NumberArithmetic(NumberArithmeticKind.Multiply, numerics));
     registry.register(CoreFuncId.OpDivideNumber, new NumberArithmetic(NumberArithmeticKind.Divide, numerics));
+    registry.register(CoreFuncId.OpModuloNumber, new NumberArithmetic(NumberArithmeticKind.Modulo, numerics));
     registry.register(CoreFuncId.OpNegateNumber, new OpNegateNumber(numerics));
 
     registry.register(CoreFuncId.OpEqualToNumber, new NumberComparison(NumberComparisonKind.EqualTo));
